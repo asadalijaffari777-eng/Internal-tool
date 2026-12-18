@@ -1,0 +1,73 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+
+.title {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* On narrow screens the table scrolls sideways inside this box */
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 0 12px 10px 0;
+}
+
+.table td {
+  padding: 14px 12px 14px 0;
+  border-top: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.table tbody tr:hover {
+  background: #242424;
+}
+
+.hours {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hoursText {
+  width: 56px;
+}
+
+.bar {
+  flex: 1;
+  min-width: 100px;
+  height: 8px;
+  background: #2a2a2a;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: var(--accent-gradient);
+  border-radius: 999px;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 16px;
+  }
+}

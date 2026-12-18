@@ -1,0 +1,173 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+.table th {
+  padding: 14px 20px;
+  background: #1a1a1a;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.table td {
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background: #1f1f1f;
+}
+
+.right {
+  text-align: right !important;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fbb03b, #f7931e);
+  color: #171717;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.email {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.you {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #3a2a0d;
+  color: #fbbf24;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin {
+  background: #3a2a0d;
+  color: #fbbf24;
+}
+
+.employee {
+  background: #1e2a3a;
+  color: #93b4d9;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.statusOn {
+  color: #4ade80;
+}
+
+.statusOff {
+  color: #8a8a8a;
+}
+
+.dim td {
+  opacity: 0.55;
+}
+
+.dim td:last-child {
+  opacity: 1;
+}
+
+.dangerBtn,
+.plainBtn {
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dangerBtn {
+  border: 1px solid #7a2e2e;
+  color: #ff8a8a;
+}
+
+.dangerBtn:hover {
+  background: #3a1616;
+}
+
+.plainBtn {
+  border: 1px solid #3a3a3a;
+  color: var(--ink);
+}
+
+.plainBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.dangerBtn:disabled,
+.plainBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

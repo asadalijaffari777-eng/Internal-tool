@@ -1,0 +1,156 @@
+.page {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 24px clamp(24px, 8vw, 120px);
+  background: #171717;
+  /* same color as the picture's own background, so they blend */
+}
+
+/* The logo sits on its own layer behind the card.
+   Using a separate layer lets us fade only the logo, not the card. */
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/login.png');
+  background-repeat: no-repeat;
+  background-position: 8% center;
+  background-size: auto 80%;
+}
+
+.card {
+  position: relative;
+  /* keeps the card above the logo layer */
+  width: 100%;
+  max-width: 400px;
+  background: #1f1f1f;
+  border: 1px solid #2f2f2f;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.brand {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fbb03b;
+  margin-bottom: 24px;
+}
+
+.title {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #f5f5f5;
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  font-size: 14px;
+  color: #a3a3a3;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #e5e5e5;
+}
+
+.input {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  background: #171717;
+  color: #f5f5f5;
+  color-scheme: dark;
+  /* makes the browser's own parts (like the show-password icon) dark */
+  font-size: 16px;
+  /* 16px stops phones from zooming in when you tap the field */
+  font-family: inherit;
+}
+
+.input::placeholder {
+  color: #8a8a8a;
+}
+
+.input:focus {
+  outline: 2px solid #fbb03b;
+  outline-offset: 1px;
+  border-color: #fbb03b;
+}
+
+/* Chrome paints autofilled fields light yellow. This keeps them dark. */
+.input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #171717 inset;
+  -webkit-text-fill-color: #f5f5f5;
+}
+
+.button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #fbb03b, #f7931e);
+  color: #171717;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.button:hover {
+  filter: brightness(1.08);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #5c2323;
+  border-radius: 8px;
+  background: #3b1717;
+  color: #ffb4b4;
+  font-size: 14px;
+}
+
+/* Tablets and phones: the card moves to the center and the logo fades behind it */
+@media (max-width: 900px) {
+  .page {
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .page::before {
+    background-position: center;
+    background-size: auto 70%;
+    opacity: 0.18;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 24px 20px;
+  }
+}

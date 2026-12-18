@@ -1,0 +1,87 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+
+.title {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.empty {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* On narrow screens the table scrolls sideways inside this box */
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 0 12px 10px 0;
+}
+
+.table td {
+  padding: 14px 12px 14px 0;
+  border-top: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.table tbody tr:hover {
+  background: #242424;
+}
+
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.working {
+  background: #12331f;
+  color: #86e3a8;
+}
+
+.onBreak {
+  background: #3d2f0b;
+  color: #fbd16b;
+}
+
+.late {
+  background: #3b1717;
+  color: #ffb4b4;
+}
+
+.checkedOut {
+  background: #262b35;
+  color: #b8c2d3;
+}
+
+.absent {
+  background: #2a2a2a;
+  color: #b5b5b5;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 16px;
+  }
+}

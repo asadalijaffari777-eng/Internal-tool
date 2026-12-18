@@ -1,0 +1,53 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  EMPLOYEE
+  ADMIN
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(EMPLOYEE)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  attendance   Attendance[]
+}
+
+model Attendance {
+  id         Int           @id @default(autoincrement())
+  userId     Int
+  user       User          @relation(fields: [userId], references: [id])
+  workDate   DateTime      @db.Date
+  checkInAt  DateTime
+  checkOutAt DateTime?
+  breaks     BreakPeriod[]
+
+  @@unique([userId, workDate])
+}
+
+enum BreakKind {
+  BREAK
+  AWAY
+}
+
+model BreakPeriod {
+  id           Int        @id @default(autoincrement())
+  attendanceId Int
+  attendance   Attendance @relation(fields: [attendanceId], references: [id])
+  startAt      DateTime
+  endAt        DateTime?
+  kind         BreakKind  @default(BREAK)
+}

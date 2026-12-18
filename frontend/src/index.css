@@ -1,0 +1,21 @@
+:root {
+  --bg: #121212;
+  --surface: #1f1f1f;
+  --sidebar: #171717;
+  --line: #2f2f2f;
+  --ink: #f5f5f5;
+  --muted: #a3a3a3;
+  --accent: #fbb03b;
+  --accent-gradient: linear-gradient(90deg, #fbb03b, #f7931e);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}

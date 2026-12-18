@@ -1,0 +1,148 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 32px;
+}
+
+/* Title on the left, button on the right */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.title {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Add employee button */
+.addButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px 0 16px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fbb03b, #f7931e);
+  color: #171717;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(247, 147, 30, 0.22);
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+
+.addButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(247, 147, 30, 0.32);
+  filter: brightness(1.05);
+}
+
+.addButton:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(247, 147, 30, 0.22);
+}
+
+.addButton:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 3px;
+}
+
+.addIcon {
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.addButton:hover .addIcon {
+  transform: rotate(90deg);
+}
+
+/* Messages */
+.message {
+  margin: 0;
+  color: var(--muted);
+}
+
+.error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #3a1616;
+  color: #ff8a8a;
+  font-size: 14px;
+}
+
+/* Deactivate popup */
+.confirmText {
+  margin: 0 0 24px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.confirmText strong {
+  color: var(--ink);
+}
+
+.confirmActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.cancelBtn,
+.dangerSolid {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancelBtn {
+  border: 1px solid #3a3a3a;
+  background: transparent;
+  color: var(--ink);
+}
+
+.cancelBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.dangerSolid {
+  border: none;
+  background: #e5484d;
+  color: #fff;
+}
+
+.dangerSolid:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .addButton {
+    width: 100%;
+    justify-content: center;
+  }
+}
