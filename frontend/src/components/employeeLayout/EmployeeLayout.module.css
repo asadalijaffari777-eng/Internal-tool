@@ -1,17 +1,27 @@
 .layout {
-  display: flex;
+  margin-left: 220px;
   min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
 }
 
 .sidebar {
-  width: 240px;
-  flex-shrink: 0;
+  width: 220px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+
+  box-sizing: border-box;
+  flex: none;
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+  padding: 24px 16px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 20px 12px;
-  background: #171717;
-  border-right: 1px solid var(--line);
+  gap: 6px;
+  overflow-y: auto;
 }
 
 .brand {
